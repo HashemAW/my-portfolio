@@ -253,6 +253,8 @@ button:focus {
   background-size: cover !important;
   width: 100%;
   height: 100%;
+  z-index: 0;
+  pointer-events: none !important;
 }
 
 .home-header {
@@ -651,6 +653,12 @@ button:focus {
   padding-bottom: 30px !important;
   background-image: var(--section-background-color) !important;
   color: white !important;
+  z-index: 1;
+}
+
+.resume-actions {
+  position: relative;
+  z-index: 2;
 }
 
 .resume {
@@ -783,4 +791,154 @@ button:focus {
 }
 .fork-btn-inner::after {
   display: none !important;
+}
+
+/* --------- */
+/* Project Cards — button row */
+/* --------- */
+.project-card-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.project-details-btn {
+  border-color: rgba(199, 112, 240, 0.55) !important;
+  color: #c770f0 !important;
+  background: transparent !important;
+  transition: background 0.2s, border-color 0.2s !important;
+}
+
+.project-details-btn:hover {
+  background: rgba(199, 112, 240, 0.15) !important;
+  border-color: #c770f0 !important;
+}
+
+/* --------- */
+/* Project Detail Modal */
+/* --------- */
+.project-detail-modal .modal-content {
+  background: linear-gradient(135deg, #1a0a2e 0%, #0d0620 100%);
+  border: 1px solid rgba(199, 112, 240, 0.3);
+  border-radius: 14px;
+  color: #e0e0e0;
+}
+
+.project-modal-header {
+  border-bottom: 1px solid rgba(199, 112, 240, 0.2) !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+.project-modal-title {
+  color: #c770f0;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.project-detail-modal .btn-close {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+.project-modal-body {
+  padding: 1.5rem !important;
+}
+
+.project-modal-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: rgba(199, 112, 240, 0.08);
+  border-left: 3px solid #c770f0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin-bottom: 1.4rem;
+  font-size: 0.85rem;
+  color: #bbb;
+  line-height: 1.5;
+}
+
+.disclaimer-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 1.15rem;
+  color: #c770f0;
+}
+
+.project-modal-section {
+  margin-bottom: 1.2rem;
+}
+
+.project-modal-section-title {
+  color: #c770f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.project-modal-section p {
+  margin: 0;
+  color: #d0d0d0;
+  line-height: 1.65;
+}
+
+.project-modal-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #d0d0d0;
+  line-height: 1.8;
+}
+
+.project-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-tech-badge {
+  background: rgba(199, 112, 240, 0.18) !important;
+  color: #c770f0 !important;
+  border: 1px solid rgba(199, 112, 240, 0.35) !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+  border-radius: 20px !important;
+  padding: 4px 12px !important;
+}
+
+.project-modal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(199, 112, 240, 0.15);
+}
+
+.project-modal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: opacity 0.2s, transform 0.2s;
+  background: rgba(199, 112, 240, 0.18);
+  color: #c770f0 !important;
+  border: 1px solid rgba(199, 112, 240, 0.35);
+}
+
+.project-modal-link:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.project-modal-link--demo {
+  background: rgba(100, 200, 255, 0.1);
+  color: #7dd3f8 !important;
+  border-color: rgba(100, 200, 255, 0.3);
 }

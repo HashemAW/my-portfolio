@@ -2,11 +2,17 @@ import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
-import chatify from "../../Assets/Projects/chatify.png";
-import editor from "../../Assets/Projects/codeEditor.png";
-import bitsOfCode from "../../Assets/Projects/blog.png";
-import emotion from "../../Assets/Projects/emotion.png";
-import leaf from "../../Assets/Projects/leaf.png";
+
+import clickoraImg from "../../Assets/Projects/clickora.png";
+import boqashWebImg from "../../Assets/Projects/boqash.png";
+import boqashAppImg from "../../Assets/Projects/boqash-app.png";
+import unicellImg from "../../Assets/Projects/unicell.png";
+import fynixImg from "../../Assets/Projects/fynix.png";
+import familyFeudImg from "../../Assets/Projects/family-feud-gameplay.png";
+import empathableImg from "../../Assets/Projects/empathable.png";
+import waseelaImg from "../../Assets/Projects/waseela.png";
+import therapediaImg from "../../Assets/Projects/therapedia.png";
+import paperCraneImg from "../../Assets/Projects/paper-crane.png";
 
 function Projects() {
   return (
@@ -17,67 +23,224 @@ function Projects() {
           My Recent <strong className="purple">Works </strong>
         </h1>
         <p style={{ color: "white" }}>
-          Selected work from freelance roles and product teams. Swap in your own
-          screenshots under <code>src/Assets/Projects/</code> when ready.
+          Selected freelance, contract, and academic work. Click{" "}
+          <strong>Details</strong> on any card for a deeper look.
         </p>
+
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={chatify}
+              imgPath={clickoraImg}
               isBlog={false}
-              title="Amateur Football PWA (Clickora)"
-              description="Progressive web app that organizes amateur football players into teams for tournaments and virtual earnings. Includes field and referee management, roles, gamification, and real-time updates. Stack: Next.js, TypeScript, Supabase, MongoDB, Figma, and AI integrations."
-              ghLink="https://github.com/HashemAW"
+              title="Clickora — Amateur Football PWA"
+              description="Progressive web app for amateur football: team formation, tournaments, virtual earnings, field and referee management, gamification, and real-time updates."
+              demoLink="https://clickora-weld.vercel.app/"
+              role="Full-Stack Developer (Clickora)"
+              overview="A feature-rich PWA that helps amateur football communities organise tournaments and matches. Players are grouped into balanced teams, referees and pitches are managed in-app, and gamification keeps engagement high."
+              highlights={[
+                "Team formation and tournament workflows",
+                "Role-based access for players, referees, and admins",
+                "Real-time updates via Supabase",
+                "Gamification with virtual earnings and leaderboards",
+                "Figma-driven, mobile-first UI",
+              ]}
+              stack={[
+                "Next.js",
+                "TypeScript",
+                "Supabase",
+                "MongoDB",
+                "Figma",
+                "OpenAI API",
+              ]}
             />
           </Col>
 
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={editor}
+              imgPath={boqashWebImg}
               isBlog={false}
-              title="Clickora — News & Pricing Platform"
-              description="WordPress-based news and pricing experience with Android support for a Yemeni client. Custom plugins, unified content dashboard for short news, summaries, and detailed reports, plus automated content updates via a JSON importer."
-              ghLink="https://github.com/HashemAW"
+              title="Boqash — News & Media (Web)"
+              description="WordPress-based news and pricing site with custom plugins, a unified content dashboard, and automated JSON imports for a Yemeni media client."
+              demoLink="https://boqash.com"
+              role="Web Developer (Contract)"
+              overview="A bilingual Arabic news and media platform delivering economic and regional coverage. Custom WordPress plugins power editorial workflows, while automated importers keep pricing and short-form content in sync."
+              highlights={[
+                "Custom WordPress plugins and theme integration",
+                "Unified dashboard for short news, summaries, and reports",
+                "Automated content updates via JSON importer",
+                "Mobile-responsive layout with notification UX",
+                "Ongoing maintenance and performance tuning",
+              ]}
+              stack={["WordPress", "PHP", "JavaScript", "REST API", "MySQL"]}
             />
           </Col>
 
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={bitsOfCode}
+              imgPath={boqashAppImg}
               isBlog={false}
-              title="Fynix — Company Website & CMS"
-              description="Marketing site with CMS controls so the team can manage content without developer bottlenecks. Built with Next.js, TypeScript, and Supabase."
-              ghLink="https://github.com/HashemAW"
+              title="Boqash — Mobile App (In Development)"
+              description="Cross-platform mobile app for trusted Yemeni economic news, live pricing, and analysis — built with React Native (Expo) and RTL Arabic support."
+              role="Mobile Developer"
+              overview="The Boqash mobile experience extends the Boqash brand into a native-feeling app with onboarding, news feeds, and economic data. Currently in active development with a focus on performance, accessibility, and right-to-left layouts for Arabic users."
+              highlights={[
+                "React Native (Expo) with web preview for rapid iteration",
+                "RTL-first Arabic UI and onboarding flow",
+                "Economic news, pricing, and analysis modules",
+                "Brand-aligned purple visual system",
+                "In active development — not yet publicly released",
+              ]}
+              stack={[
+                "React Native",
+                "Expo",
+                "TypeScript",
+                "JavaScript",
+                "REST API",
+              ]}
             />
           </Col>
 
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={emotion}
+              imgPath={unicellImg}
+              isBlog={false}
+              title="Unicell Technologies — Corporate Website"
+              description="Corporate site for a Yemen-based communications company: services, sectors, partners, and bilingual lead-capture flows."
+              ghLink="https://github.com/HashemAW/unicell-technologies"
+              demoLink="https://unicell.com.ye/en/"
+              role="Web Developer"
+              overview="A professional marketing website for Unicell Technologies, highlighting integrated communication systems, value-added services, advanced equipment, and engineering consultancy."
+              highlights={[
+                "Bilingual Arabic / English experience",
+                "Services, industries, and partner showcase",
+                "Stats and trust signals for enterprise positioning",
+                "Contact form with multi-channel business details",
+              ]}
+              stack={["Next.js", "TypeScript", "Tailwind CSS", "Vercel"]}
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={fynixImg}
+              isBlog={false}
+              title="Fynix — Investment Company Website"
+              description="Marketing site for a Saudi investment firm with bilingual content, theme switching, and CMS-backed pages."
+              demoLink="https://fynix-website.vercel.app/"
+              role="Full-Stack Developer (Contract)"
+              overview="A polished company website for Fynix, focused on Saudi market investment messaging. Built with Next.js and Supabase so stakeholders can manage content independently."
+              highlights={[
+                "Bilingual Arabic / English routing",
+                "Headless CMS on Supabase",
+                "Dark / light theme toggle",
+                "Contact and social integration",
+              ]}
+              stack={["Next.js", "TypeScript", "Supabase", "Tailwind CSS", "Vercel"]}
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={waseelaImg}
+              isBlog={false}
+              title="Waseela Relief — Donations Platform"
+              description="Charity website supporting dignified, sustainable livelihoods for families in Yemen — donation flows, impact reporting, and ongoing UX improvements."
+              demoLink="https://waseelarelief.org/"
+              role="Web Developer (Freelance)"
+              overview="Waseela empowers Yemenis to build stable incomes through holistic, dignity-centered support. I contributed to the donation site over time, helping improve performance and user experience — work that supported roughly 30% higher donations."
+              highlights={[
+                "Donation and engagement flows for a registered Canadian charity",
+                "Impact metrics and storytelling sections",
+                "WordPress-based content management",
+                "Performance and UX refinements over multiple releases",
+                "Measurable uplift in donation conversions",
+              ]}
+              stack={["WordPress", "PHP", "JavaScript", "CSS3", "MySQL"]}
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={therapediaImg}
+              isBlog={false}
+              title="Therapedia — Pediatric Rehabilitation"
+              description="Next.js marketing site for a paediatric rehabilitation centre in Oman — services, team profiles, gallery, and bilingual routing."
+              ghLink="https://github.com/HashemAW/therapediaWebsite"
+              demoLink="https://therapedia-website.vercel.app/en"
+              role="Frontend Developer"
+              overview="A professional website for Therapedia Oman, a specialised paediatric rehabilitation centre. The site communicates services, expert credentials, and family-centred care with accessible design and English/Arabic support."
+              highlights={[
+                "Service and programme showcase pages",
+                "Expert profiles and testimonials sections",
+                "Bilingual English / Arabic routing",
+                "Calm, trust-building visual design",
+                "Deployed live on Vercel",
+              ]}
+              stack={["Next.js", "JavaScript", "CSS3", "Vercel"]}
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={empathableImg}
               isBlog={false}
               title="Empathable — Secure Dashboard"
-              description="Secure Firebase and React dashboard with OpenAI-generated summaries to help users review information faster while keeping access controlled."
-              ghLink="https://github.com/HashemAW"
+              description="Secure Firebase and React dashboard with OpenAI-generated summaries for faster, controlled information review."
+              role="Full-Stack Developer (Contract)"
+              overview="A confidential enterprise dashboard enabling authorised users to securely review sensitive data. OpenAI generates concise summaries while Firebase handles authentication and access control."
+              highlights={[
+                "Firebase Authentication with role-based access",
+                "OpenAI-powered summaries",
+                "Encrypted client–server data paths",
+                "Audit logging for sensitive actions",
+              ]}
+              stack={["React", "Firebase", "OpenAI API", "TypeScript", "Node.js"]}
             />
           </Col>
 
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={leaf}
+              imgPath={familyFeudImg}
               isBlog={false}
-              title="Waseela Relief — Donations"
-              description="Donation website built and supported over time; optimizations and UX work contributed to a roughly 30% lift in donations."
-              ghLink="https://github.com/HashemAW"
+              title="Family Feud — Interactive Game"
+              description="Browser-based Family Feud-style game with password-protected question packs, team scoring, and moderator controls."
+              demoLink="https://family-feud-8xrm-ba0m6gry0-hashemaws-projects.vercel.app/"
+              role="Developer"
+              overview="A React party game inspired by Family Feud. Moderators pick themed question packages (including a built-in Test Package), set team names, reveal answers, and track scores."
+              highlights={[
+                "Multiple themed question packages with password unlock",
+                "Test Package for instant demo play",
+                "Team naming, scoring, and strike mechanics",
+                "Sound effects and reveal animations",
+              ]}
+              stack={["React", "JavaScript", "CSS3", "Vercel"]}
             />
           </Col>
 
           <Col md={4} className="project-card">
             <ProjectCard
-              imgPath={editor}
+              imgPath={paperCraneImg}
               isBlog={false}
-              title="Medical Equipment — E‑commerce"
-              description="React storefront integrated with WooCommerce for medical equipment, focused on clear product discovery, performance, and maintainable content workflows."
-              ghLink="https://github.com/HashemAW"
+              title="Paper Crane Inc. — SAIT Capstone"
+              description="Team capstone platform improving internal HR operations: dashboards, time-off processing, and training workflows for Paper Crane Inc."
+              ghLink="https://github.com/HashemAW/Paper_Crane_back-end"
+              role="Team Lead & Full-Stack Developer (SAIT)"
+              overview="Led capstone development for Paper Crane Inc., delivering a platform that streamlined internal operations. Measured outcomes included roughly +40% dashboard efficiency, ~25% faster time-off processing, and ~50% higher training completions."
+              highlights={[
+                "Led a cross-functional student team through SAIT capstone delivery",
+                "Spring Boot backend with React front-end dashboards",
+                "Time-off request and approval workflows",
+                "Training completion tracking and reporting",
+                "Documented measurable operational improvements for the client",
+              ]}
+              stack={[
+                "Spring Boot",
+                "Java",
+                "React",
+                "JavaScript",
+                "MySQL",
+                "REST API",
+              ]}
             />
           </Col>
         </Row>

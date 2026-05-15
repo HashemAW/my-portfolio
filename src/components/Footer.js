@@ -40,20 +40,6 @@ function Footer() {
           </ul>
         </Col>
       </Row>
-      <Row className="justify-content-center pb-3">
-        <Col md="10" className="text-center" style={{ fontSize: "0.85rem", opacity: 0.75 }}>
-          UI template based on{" "}
-          <a
-            href="https://github.com/soumyajit4419/Portfolio"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: "#c084f5" }}
-          >
-            Soumyajit Behera&apos;s Portfolio
-          </a>
-          .
-        </Col>
-      </Row>
     </Container>
   );
 }
