@@ -1,7 +1,7 @@
 import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import myImg from "../../Assets/avatar.svg";
 import Tilt from "react-parallax-tilt";
+import PersonalIntroAvatar from "./PersonalIntroAvatar";
 
 function Home2() {
   return (
@@ -48,7 +48,7 @@ function Home2() {
           </Col>
           <Col md={4} className="myAvtar">
             <Tilt>
-              <img src={myImg} className="img-fluid" alt="avatar" />
+              <PersonalIntroAvatar maxHeight="340px" />
             </Tilt>
           </Col>
         </Row>

@@ -315,6 +315,30 @@ button:focus {
   padding-top: 9em !important;
 }
 
+/* Intro-only portrait (image includes glasses); soft shadow like template avatar */
+.personal-intro-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.personal-intro-avatar-stack {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  filter: drop-shadow(0 14px 36px rgba(80, 30, 140, 0.45))
+    drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
+}
+
+.personal-intro-avatar-img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  user-select: none;
+}
+
 @media (max-width: 767px) {
   .myAvtar {
     padding-top: 2em !important;
