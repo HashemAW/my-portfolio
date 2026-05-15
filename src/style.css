@@ -336,6 +336,7 @@ button:focus {
   max-width: 100%;
   width: auto;
   height: auto;
+  max-height: min(var(--intro-avatar-max-h, 540px), 78vh);
   user-select: none;
 }
 
