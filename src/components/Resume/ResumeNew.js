@@ -3,7 +3,7 @@ import { Container, Row, Col } from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Particle from "../Particle";
-import { AiOutlineMail, AiOutlineDownload } from "react-icons/ai";
+import { AiOutlineDownload } from "react-icons/ai";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 
@@ -16,10 +16,14 @@ function ResumeNew() {
   const [numPages, setNumPages] = useState(null);
   const [pdfError, setPdfError] = useState(null);
 
-  const resumeUrl = useMemo(
-    () => `${process.env.PUBLIC_URL || ""}/${RESUME_FILE}`,
-    []
-  );
+  const resumeUrl = useMemo(() => {
+    const base = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+    const path = `${base}/${RESUME_FILE}`.replace(/\/{2,}/g, "/");
+    if (typeof window !== "undefined") {
+      return new URL(path, window.location.origin).href;
+    }
+    return path;
+  }, []);
 
   useEffect(() => {
     const onResize = () => setWidth(window.innerWidth);
@@ -30,38 +34,58 @@ function ResumeNew() {
 
   const pageScale = width > 786 ? 1.55 : 0.58;
 
+  const handleDownload = async () => {
+    try {
+      const response = await fetch(resumeUrl);
+      if (!response.ok) throw new Error("fetch failed");
+      const blob = await response.blob();
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = RESUME_FILE;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(blobUrl);
+    } catch {
+      const link = document.createElement("a");
+      link.href = resumeUrl;
+      link.download = RESUME_FILE;
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+  };
+
   return (
     <div>
       <Container fluid className="resume-section">
         <Particle />
-        <div className="d-flex flex-wrap justify-content-center align-items-center gap-3 pb-3 px-2">
+        <div className="resume-actions d-flex flex-wrap justify-content-center align-items-center gap-3 pb-3 px-2">
           <Button
+            as="a"
             variant="primary"
             href={resumeUrl}
             download={RESUME_FILE}
-            target="_blank"
-            rel="noreferrer"
+            onClick={(e) => {
+              e.preventDefault();
+              handleDownload();
+            }}
             style={{ maxWidth: "280px" }}
           >
             <AiOutlineDownload />
             &nbsp;Download CV (PDF)
           </Button>
           <Button
+            as="a"
             variant="outline-light"
             href={resumeUrl}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{ maxWidth: "280px" }}
           >
             Open PDF in new tab
-          </Button>
-          <Button
-            variant="outline-primary"
-            href="mailto:Hashem321975@gmail.com?subject=Resume%20request"
-            style={{ maxWidth: "280px" }}
-          >
-            <AiOutlineMail />
-            &nbsp;Request by email
           </Button>
         </div>
 
@@ -100,13 +124,19 @@ function ResumeNew() {
           )}
         </Row>
 
-        <Row style={{ justifyContent: "center", position: "relative", paddingBottom: 24 }}>
+        <Row
+          className="resume-actions"
+          style={{ justifyContent: "center", position: "relative", paddingBottom: 24 }}
+        >
           <Button
+            as="a"
             variant="primary"
             href={resumeUrl}
             download={RESUME_FILE}
-            target="_blank"
-            rel="noreferrer"
+            onClick={(e) => {
+              e.preventDefault();
+              handleDownload();
+            }}
             style={{ maxWidth: "280px" }}
           >
             <AiOutlineDownload />
