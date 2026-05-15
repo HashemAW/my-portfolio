@@ -1,23 +1,116 @@
-import React from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { Container, Row, Col } from "react-bootstrap";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import Particle from "../Particle";
-import { AiOutlineMail } from "react-icons/ai";
+import { AiOutlineMail, AiOutlineDownload } from "react-icons/ai";
+import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/esm/Page/AnnotationLayer.css";
+
+pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.js`;
+
+const RESUME_FILE = "Hashem_Al-Wadeai_Resume.pdf";
 
 function ResumeNew() {
+  const [width, setWidth] = useState(1200);
+  const [numPages, setNumPages] = useState(null);
+  const [pdfError, setPdfError] = useState(null);
+
+  const resumeUrl = useMemo(
+    () => `${process.env.PUBLIC_URL || ""}/${RESUME_FILE}`,
+    []
+  );
+
+  useEffect(() => {
+    const onResize = () => setWidth(window.innerWidth);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  const pageScale = width > 786 ? 1.55 : 0.58;
+
   return (
     <div>
       <Container fluid className="resume-section">
         <Particle />
-        <Row style={{ justifyContent: "center", position: "relative", paddingBottom: 16 }}>
+        <div className="d-flex flex-wrap justify-content-center align-items-center gap-3 pb-3 px-2">
           <Button
             variant="primary"
+            href={resumeUrl}
+            download={RESUME_FILE}
+            target="_blank"
+            rel="noreferrer"
+            style={{ maxWidth: "280px" }}
+          >
+            <AiOutlineDownload />
+            &nbsp;Download CV (PDF)
+          </Button>
+          <Button
+            variant="outline-light"
+            href={resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            style={{ maxWidth: "280px" }}
+          >
+            Open PDF in new tab
+          </Button>
+          <Button
+            variant="outline-primary"
             href="mailto:Hashem321975@gmail.com?subject=Resume%20request"
             style={{ maxWidth: "280px" }}
           >
             <AiOutlineMail />
-            &nbsp;Request resume (PDF)
+            &nbsp;Request by email
+          </Button>
+        </div>
+
+        <Row className="resume py-3" style={{ justifyContent: "center" }}>
+          {pdfError ? (
+            <Col xs={12} md={10} className="text-center text-white-50">
+              Could not load the PDF ({pdfError}). Confirm{" "}
+              <code>public/{RESUME_FILE}</code> exists and redeploy.
+            </Col>
+          ) : (
+            <Document
+              file={resumeUrl}
+              className="d-flex flex-column align-items-center"
+              onLoadSuccess={({ numPages: n }) => {
+                setNumPages(n);
+                setPdfError(null);
+              }}
+              onLoadError={(err) => {
+                setPdfError(err?.message || "load error");
+                setNumPages(null);
+              }}
+              loading={<span className="text-white-50">Loading PDF…</span>}
+            >
+              {numPages &&
+                Array.from({ length: numPages }, (_, i) => (
+                  <Page
+                    key={i + 1}
+                    pageNumber={i + 1}
+                    scale={pageScale}
+                    className="mb-3"
+                    renderAnnotationLayer
+                    renderTextLayer={false}
+                  />
+                ))}
+            </Document>
+          )}
+        </Row>
+
+        <Row style={{ justifyContent: "center", position: "relative", paddingBottom: 24 }}>
+          <Button
+            variant="primary"
+            href={resumeUrl}
+            download={RESUME_FILE}
+            target="_blank"
+            rel="noreferrer"
+            style={{ maxWidth: "280px" }}
+          >
+            <AiOutlineDownload />
+            &nbsp;Download CV (PDF)
           </Button>
         </Row>
 
@@ -56,10 +149,6 @@ function ResumeNew() {
                     >
                       GitHub
                     </a>
-                  </p>
-                  <p className="text-white-50 mt-3 mb-0" style={{ fontSize: "0.9rem" }}>
-                    Add a PDF named <code>Hashem_Al-Wadeai_Resume.pdf</code> inside the{" "}
-                    <code>public</code> folder if you want a one-click download link here.
                   </p>
                 </Col>
               </Row>
