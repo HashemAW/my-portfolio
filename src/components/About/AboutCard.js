@@ -11,18 +11,17 @@ function AboutCard() {
             Hi everyone! I&apos;m <span className="purple">Hashem Al-Wadeai</span>{" "}
             from <span className="purple">Calgary, Canada</span>.
             <br />
-            I&apos;m currently an{" "}
-            <span className="purple">App Developer & Technical Support</span> at{" "}
-            <span className="purple">Boqash</span>, and I take on{" "}
-            <span className="purple">freelance web development</span> projects
-            alongside that work.
+            I work across{" "}
+            <span className="purple">freelance and contract roles</span>—building
+            and supporting web and mobile products for teams who need shipping
+            speed without sacrificing quality.
             <br />
             I completed a{" "}
             <span className="purple">Software Development Diploma</span> at{" "}
             <span className="purple">SAIT</span> (GPA 3.5, Jason Lang Scholarship),
-            and I&apos;m continuing training in{" "}
-            <span className="purple">AI automation with n8n & LLMs</span> (expected
-            06/2026).
+            and I&apos;ve completed hands-on training in{" "}
+            <span className="purple">AI automation with n8n & LLMs</span> (building
+            LLM apps, agents, and workflow integrations).
             <br />
             <br />
             Outside of coding, I love staying curious and active:

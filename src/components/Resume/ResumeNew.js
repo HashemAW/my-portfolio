@@ -77,19 +77,11 @@ function ResumeNew() {
             <Card.Body>
               <h3 className="purple">Experience</h3>
               <ResumeItem
-                title="App Developer & Technical Support"
-                org="Boqash"
-                dates="Apr 2026 – Present"
-                bullets={[
-                  "React Native app using WordPress API, custom APIs, and Expo.",
-                  "Technical support, maintenance, troubleshooting, and content or system assistance.",
-                ]}
-              />
-              <ResumeItem
                 title="Freelance Web Developer"
                 org="Independent"
                 dates="Dec 2022 – Present"
                 bullets={[
+                  "Ongoing contract work: React Native (Expo), WordPress and custom APIs, release maintenance, troubleshooting, and client enablement.",
                   "Fynix (Apr 2026): company site with CMS; Next.js, TypeScript, Supabase.",
                   "Empathable: secure Firebase/React dashboard with OpenAI summaries (2024–2025).",
                   "Medical e‑commerce: React + WooCommerce (Jul–Nov 2023).",
@@ -108,9 +100,9 @@ function ResumeNew() {
               />
               <ResumeItem
                 title="Web & Mobile Developer"
-                org="Boqash"
+                org="Contract"
                 dates="Jan 2025 – May 2025"
-                bullets={["Responsive website and native Android app."]}
+                bullets={["Responsive website and native Android app for a product team."]}
               />
               <ResumeItem
                 title="Mobile Developer"
@@ -137,9 +129,9 @@ function ResumeNew() {
               <ResumeItem
                 title="AI Automation: LLM Apps & AI Agents (n8n & APIs)"
                 org="Professional training"
-                dates="Expected Jun 2026"
+                dates="Completed Jun 2026"
                 bullets={[
-                  "Hands-on workflows with n8n, APIs, and LLMs; integrating agents and third-party services.",
+                  "Built practical AI-powered automations with n8n, APIs, and LLMs; agents, third-party integrations, and deployable workflows.",
                 ]}
               />
               <ResumeItem
