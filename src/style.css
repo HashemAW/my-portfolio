@@ -967,6 +967,17 @@ button:focus {
     padding-top: 0 !important;
   }
 }
+
+.about-img img {
+  filter: drop-shadow(0 18px 35px rgba(199, 112, 240, 0.2));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.about-img img:hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 24px 45px rgba(199, 112, 240, 0.3));
+}
+
 /* --------- */
 /* Resume */
 /* --------- */
