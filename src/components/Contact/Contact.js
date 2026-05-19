@@ -1,11 +1,16 @@
-import React, { useState } from "react";
-import { Container, Row, Col, Form, Button, Alert } from "react-bootstrap";
+import React, { useRef, useState } from "react";
+import { Container, Row, Col, Form, Button, Alert, Spinner } from "react-bootstrap";
+import emailjs from "@emailjs/browser";
 import Particle from "../Particle";
 import { AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn, FaMapMarkerAlt } from "react-icons/fa";
 import { AiFillGithub } from "react-icons/ai";
 
 const CONTACT_EMAIL = "Hashem321975@gmail.com";
+
+const EMAILJS_SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
 const initialForm = {
   name: "",
@@ -15,16 +20,31 @@ const initialForm = {
 };
 
 function Contact() {
+  const formRef = useRef(null);
   const [form, setForm] = useState(initialForm);
   const [validated, setValidated] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ type: null, message: "" });
+  const [sending, setSending] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const sendViaMailto = () => {
+    const body = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      "",
+      form.message,
+    ].join("\n");
+    const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+      form.subject || `Portfolio message from ${form.name}`
+    )}&body=${encodeURIComponent(body)}`;
+    window.location.href = url;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const formEl = e.currentTarget;
 
@@ -34,21 +54,51 @@ function Contact() {
       return;
     }
 
-    const body = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      "",
-      form.message,
-    ].join("\n");
+    setValidated(true);
+    setStatus({ type: null, message: "" });
 
-    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      form.subject || `Portfolio message from ${form.name}`
-    )}&body=${encodeURIComponent(body)}`;
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      sendViaMailto();
+      setStatus({
+        type: "warning",
+        message:
+          "Email service is not configured yet — your email client was opened as a fallback.",
+      });
+      return;
+    }
 
-    window.location.href = mailto;
-    setSubmitted(true);
-    setValidated(false);
-    setForm(initialForm);
+    setSending(true);
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          reply_to: form.email,
+          subject: form.subject,
+          message: form.message,
+          to_email: CONTACT_EMAIL,
+        },
+        { publicKey: EMAILJS_PUBLIC_KEY }
+      );
+      setStatus({
+        type: "success",
+        message: "Thanks! Your message has been sent — I'll reply soon.",
+      });
+      setForm(initialForm);
+      setValidated(false);
+    } catch (err) {
+      setStatus({
+        type: "danger",
+        message:
+          "Sorry, something went wrong sending your message. Please email me directly at " +
+          CONTACT_EMAIL +
+          ".",
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -68,19 +118,14 @@ function Contact() {
             </Col>
           </Row>
 
-          {submitted && (
+          {status.type && (
             <Alert
-              variant="success"
+              variant={status.type}
               className="contact-alert"
-              onClose={() => setSubmitted(false)}
+              onClose={() => setStatus({ type: null, message: "" })}
               dismissible
             >
-              Your email client should open with your message ready to send. If
-              it didn&apos;t, email me directly at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="purple">
-                {CONTACT_EMAIL}
-              </a>
-              .
+              {status.message}
             </Alert>
           )}
 
@@ -89,6 +134,7 @@ function Contact() {
               <div className="contact-card">
                 <h3 className="contact-card-title">Send a message</h3>
                 <Form
+                  ref={formRef}
                   noValidate
                   validated={validated}
                   onSubmit={handleSubmit}
@@ -105,6 +151,7 @@ function Contact() {
                           onChange={handleChange}
                           placeholder="Your name"
                           required
+                          disabled={sending}
                         />
                         <Form.Control.Feedback type="invalid">
                           Please enter your name.
@@ -121,6 +168,7 @@ function Contact() {
                           onChange={handleChange}
                           placeholder="you@example.com"
                           required
+                          disabled={sending}
                         />
                         <Form.Control.Feedback type="invalid">
                           Please enter a valid email.
@@ -138,6 +186,7 @@ function Contact() {
                       onChange={handleChange}
                       placeholder="What is this about?"
                       required
+                      disabled={sending}
                     />
                     <Form.Control.Feedback type="invalid">
                       Please add a subject.
@@ -154,14 +203,36 @@ function Contact() {
                       onChange={handleChange}
                       placeholder="Tell me about your project or question..."
                       required
+                      disabled={sending}
                     />
                     <Form.Control.Feedback type="invalid">
                       Please write a message.
                     </Form.Control.Feedback>
                   </Form.Group>
 
-                  <Button variant="primary" type="submit" className="contact-submit-btn">
-                    <AiOutlineMail style={{ marginBottom: "2px" }} /> Send message
+                  <Button
+                    variant="primary"
+                    type="submit"
+                    className="contact-submit-btn"
+                    disabled={sending}
+                  >
+                    {sending ? (
+                      <>
+                        <Spinner
+                          as="span"
+                          animation="border"
+                          size="sm"
+                          role="status"
+                          aria-hidden="true"
+                        />
+                        &nbsp;Sending...
+                      </>
+                    ) : (
+                      <>
+                        <AiOutlineMail style={{ marginBottom: "2px" }} />
+                        &nbsp;Send message
+                      </>
+                    )}
                   </Button>
                 </Form>
               </div>
