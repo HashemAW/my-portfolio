@@ -1233,9 +1233,10 @@ button:focus {
   gap: 8px;
 }
 
-.project-tech-badge {
+.project-detail-modal .project-tech-badge,
+.project-detail-modal .project-tech-badge.badge {
   background: rgba(199, 112, 240, 0.18) !important;
-  color: #c770f0 !important;
+  color: #ffffff !important;
   border: 1px solid rgba(199, 112, 240, 0.35) !important;
   font-weight: 500 !important;
   font-size: 0.78rem !important;
