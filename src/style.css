@@ -575,6 +575,26 @@ button:focus {
   padding-top: 30px !important;
 }
 
+.home-hero-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-hero-img {
+  max-height: 480px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 35px rgba(199, 112, 240, 0.22));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.home-hero-img:hover {
+  transform: translateY(-4px);
+  filter: drop-shadow(0 24px 45px rgba(199, 112, 240, 0.32));
+}
+
 .home-content {
   padding: 9rem 0 2rem !important;
   color: whitesmoke;
