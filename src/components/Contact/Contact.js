@@ -2,9 +2,13 @@ import React, { useRef, useState } from "react";
 import { Container, Row, Col, Form, Button, Alert, Spinner } from "react-bootstrap";
 import emailjs from "@emailjs/browser";
 import Particle from "../Particle";
-import { AiOutlineMail } from "react-icons/ai";
+import {
+  AiOutlineMail,
+  AiOutlineArrowRight,
+  AiOutlineClockCircle,
+  AiFillGithub,
+} from "react-icons/ai";
 import { FaLinkedinIn, FaMapMarkerAlt } from "react-icons/fa";
-import { AiFillGithub } from "react-icons/ai";
 
 const CONTACT_EMAIL = "Hashem321975@gmail.com";
 
@@ -240,34 +244,60 @@ function Contact() {
 
             <Col lg={5} className="contact-info-col">
               <div className="contact-card contact-info-card">
-                <h3 className="contact-card-title">Contact info</h3>
-
-                <div className="contact-info-item">
-                  <AiOutlineMail className="contact-info-icon purple" />
-                  <div>
-                    <span className="contact-info-label">Email</span>
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="contact-info-value">
-                      {CONTACT_EMAIL}
-                    </a>
-                  </div>
+                <div className="contact-info-header">
+                  <h3 className="contact-card-title">Contact info</h3>
+                  <span className="contact-availability">
+                    <span className="contact-availability-dot" aria-hidden />
+                    Available for new projects
+                  </span>
                 </div>
 
-                <div className="contact-info-item">
-                  <FaMapMarkerAlt className="contact-info-icon purple" />
-                  <div>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="contact-info-row contact-info-row--link"
+                >
+                  <span className="contact-info-icon-wrap">
+                    <AiOutlineMail />
+                  </span>
+                  <div className="contact-info-text">
+                    <span className="contact-info-label">Email</span>
+                    <span className="contact-info-value">{CONTACT_EMAIL}</span>
+                  </div>
+                  <AiOutlineArrowRight className="contact-info-arrow" />
+                </a>
+
+                <div className="contact-info-row">
+                  <span className="contact-info-icon-wrap">
+                    <FaMapMarkerAlt />
+                  </span>
+                  <div className="contact-info-text">
                     <span className="contact-info-label">Location</span>
                     <span className="contact-info-value">Calgary, Canada</span>
                   </div>
                 </div>
 
-                <div className="contact-info-item">
-                  <span className="contact-info-label contact-social-label">Connect</span>
+                <div className="contact-info-row">
+                  <span className="contact-info-icon-wrap">
+                    <AiOutlineClockCircle />
+                  </span>
+                  <div className="contact-info-text">
+                    <span className="contact-info-label">Response time</span>
+                    <span className="contact-info-value">Within 1–2 business days</span>
+                  </div>
+                </div>
+
+                <div className="contact-info-divider" />
+
+                <div className="contact-social-row">
+                  <span className="contact-info-label">Connect</span>
                   <div className="contact-social-links">
                     <a
                       href="https://github.com/HashemAW"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub"
+                      className="contact-social-chip"
+                      data-network="github"
                     >
                       <AiFillGithub />
                     </a>
@@ -276,16 +306,13 @@ function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
+                      className="contact-social-chip"
+                      data-network="linkedin"
                     >
                       <FaLinkedinIn />
                     </a>
                   </div>
                 </div>
-
-                <p className="contact-info-note">
-                  Prefer email? You can reach me directly at the address above.
-                  I typically respond within 1–2 business days.
-                </p>
               </div>
             </Col>
           </Row>
