@@ -33,8 +33,8 @@ function ProjectDetailModal({ show, onHide, project }) {
           </p>
         </div>
 
-        {project.featured && project.imgPath && (
-          <img src={project.imgPath} alt={`${project.title} screenshot`} className="img-fluid rounded mb-3" />
+        {(project.featured || project.caseStudy) && project.imgPath && (
+          <img src={project.imgPath} alt={project.imageAlt || `${project.title} screenshot`} className="img-fluid rounded mb-3" />
         )}
         {project.availability && (
           <div className="project-modal-section">
