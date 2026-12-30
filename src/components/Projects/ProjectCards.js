@@ -13,7 +13,7 @@ function ProjectCards(props) {
   return (
     <>
       <Card className="project-card-view">
-        <Card.Img variant="top" src={props.imgPath} alt={`${props.title} screenshot`} />
+        <Card.Img variant="top" src={props.imgPath} alt={props.imageAlt || `${props.title} screenshot`} />
         <Card.Body>
           {props.featured && (
             <Badge bg="light" text="dark" className="mb-2">Featured case study</Badge>
@@ -51,7 +51,7 @@ function ProjectCards(props) {
               className="project-details-btn"
               onClick={() => setShowModal(true)}
             >
-              <HiOutlineDocumentText /> &nbsp;{props.featured ? "View case study" : "Details"}
+              <HiOutlineDocumentText /> &nbsp;{props.featured || props.caseStudy ? "View case study" : "Details"}
             </Button>
           </div>
         </Card.Body>
@@ -63,6 +63,8 @@ function ProjectCards(props) {
         project={{
           title: props.title,
           featured: props.featured,
+          caseStudy: props.caseStudy,
+          imageAlt: props.imageAlt,
           imgPath: props.imgPath,
           availability: props.availability,
           role: props.role,
