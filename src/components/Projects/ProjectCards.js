@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Card from "react-bootstrap/Card";
+import Badge from "react-bootstrap/Badge";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
 import { BsGithub } from "react-icons/bs";
@@ -12,12 +13,19 @@ function ProjectCards(props) {
   return (
     <>
       <Card className="project-card-view">
-        <Card.Img variant="top" src={props.imgPath} alt="card-img" />
+        <Card.Img variant="top" src={props.imgPath} alt={`${props.title} screenshot`} />
         <Card.Body>
+          {props.featured && (
+            <Badge bg="light" text="dark" className="mb-2">Featured case study</Badge>
+          )}
           <Card.Title>{props.title}</Card.Title>
           <Card.Text style={{ textAlign: "justify" }}>
             {props.description}
           </Card.Text>
+
+          {props.availability && (
+            <p className="small mb-3">{props.availability}</p>
+          )}
 
           <div className="project-card-buttons">
             {props.ghLink && (
@@ -43,7 +51,7 @@ function ProjectCards(props) {
               className="project-details-btn"
               onClick={() => setShowModal(true)}
             >
-              <HiOutlineDocumentText /> &nbsp;Details
+              <HiOutlineDocumentText /> &nbsp;{props.featured ? "View case study" : "Details"}
             </Button>
           </div>
         </Card.Body>
@@ -54,6 +62,9 @@ function ProjectCards(props) {
         onHide={() => setShowModal(false)}
         project={{
           title: props.title,
+          featured: props.featured,
+          imgPath: props.imgPath,
+          availability: props.availability,
           role: props.role,
           overview: props.overview || props.description,
           highlights: props.highlights,
