@@ -4,6 +4,9 @@ import ProjectCard from "./ProjectCards";
 import Particle from "../Particle";
 
 import clickoraImg from "../../Assets/Projects/clickora.png";
+import humanityHandsImg from "../../Assets/Projects/humanity-hands.svg";
+import boqashAiImg from "../../Assets/Projects/boqash-ai-monitor.svg";
+import npcoImg from "../../Assets/Projects/npco.svg";
 import boqashWebImg from "../../Assets/Projects/boqash.png";
 import boqashAppImg from "../../Assets/Projects/boqash-app.png";
 import unicellImg from "../../Assets/Projects/unicell.png";
@@ -24,7 +27,7 @@ function Projects() {
         </h1>
         <p style={{ color: "white" }}>
           Selected freelance, contract, and academic work. Click{" "}
-          <strong>Details</strong> on any card for a deeper look.
+          <strong>Details</strong> or <strong>View case study</strong> on a card for a deeper look.
         </p>
 
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
@@ -33,10 +36,11 @@ function Projects() {
               imgPath={clickoraImg}
               isBlog={false}
               title="Clickora — Amateur Football PWA"
-              description="Progressive web app for amateur football: team formation, tournaments, virtual earnings, field and referee management, gamification, and real-time updates."
-              demoLink="https://clickora-weld.vercel.app/"
+              description="My flagship full-stack project: a progressive web app for amateur football communities, combining tournament management, player engagement, and real-time updates."
+              featured={true}
+              availability="Live demo currently unavailable"
               role="Full-Stack Developer (Clickora)"
-              overview="A feature-rich PWA that helps amateur football communities organise tournaments and matches. Players are grouped into balanced teams, referees and pitches are managed in-app, and gamification keeps engagement high."
+              overview="Clickora brings the different parts of organising amateur football into one mobile-first experience: team formation, tournament management, pitch and referee coordination, and player engagement. The case study showcases the product and the technical work behind it, independent of the current deployment."
               highlights={[
                 "Team formation and tournament workflows",
                 "Role-based access for players, referees, and admins",
@@ -52,6 +56,69 @@ function Projects() {
                 "Figma",
                 "OpenAI API",
               ]}
+            />
+          </Col>
+
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={humanityHandsImg}
+              imageAlt="Illustration of Humanity Hands' bilingual web experience and CMS"
+              isBlog={false}
+              caseStudy={true}
+              title="Humanity Hands — Humanitarian Website"
+              description="Bilingual website redevelopment for a humanitarian organisation, combining a modern Next.js frontend with a WordPress content management system."
+              role="Full-Stack Developer"
+              overview="The project modernises a humanitarian organisation's digital presence while preserving editorial independence. Arabic and English share a consistent design and content model, with the Next.js frontend separated from the WordPress administration layer. The project is under development."
+              highlights={[
+                "Arabic and English routing, RTL/LTR layout and responsive design",
+                "Headless WordPress integration and editable homepage content",
+                "Optimised hero images with swipe and CMS-controlled autoplay",
+                "Animated impact counters and an interactive Yemen map",
+                "Structured programme, story and report pages",
+              ]}
+              stack={["Next.js", "TypeScript", "WordPress", "REST API", "Tailwind CSS", "next-intl"]}
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={boqashAiImg}
+              imageAlt="Conceptual diagram of the Boqash AI editorial workflow"
+              isBlog={false}
+              caseStudy={true}
+              title="Boqash — AI News Monitor"
+              description="An AI-assisted editorial pipeline for collecting international economic news, filtering relevance, clustering duplicate stories and drafting Arabic summaries for human review."
+              role="Full-Stack Developer / AI Automation"
+              overview="The tool helps an editorial team handle incoming economic news from multiple sources. It filters and classifies articles, groups related stories, generates concise Arabic summaries, and sends candidates for editorial review rather than automatically publishing them."
+              highlights={[
+                "RSS, API and web-source ingestion",
+                "AI-assisted relevance classification and article scoring",
+                "Duplicate detection and event clustering",
+                "Arabic summary generation and human-in-the-loop review",
+                "Cloud database-backed processing and workflow monitoring",
+              ]}
+              stack={["Node.js", "TypeScript", "Fastify", "Supabase", "PostgreSQL", "OpenAI API", "Telegram Bot API"]}
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={npcoImg}
+              imageAlt="Illustration of NPCO's responsive corporate website on desktop and mobile"
+              isBlog={false}
+              caseStudy={true}
+              title="NPCO — Corporate Website"
+              description="Bilingual corporate website for New Planet LTD Company, a food import, logistics and marketing business in Yemen."
+              role="Web Developer"
+              overview="A responsive Arabic and English corporate website designed for shared hosting. The implementation adapts a Next.js application to static HTML export so the site can be served without a Node.js runtime."
+              highlights={[
+                "Responsive corporate presentation and Arabic/English localisation",
+                "Locale-aware static page generation and navigation",
+                "Static export pipeline for Apache/Bluehost shared hosting",
+                "Routing, sitemap and metadata adjustments for static deployment",
+              ]}
+              stack={["Next.js", "TypeScript", "React", "Tailwind CSS", "next-intl", "Apache"]}
             />
           </Col>
 

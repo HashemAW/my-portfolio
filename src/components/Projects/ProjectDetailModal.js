@@ -33,6 +33,16 @@ function ProjectDetailModal({ show, onHide, project }) {
           </p>
         </div>
 
+        {(project.featured || project.caseStudy) && project.imgPath && (
+          <img src={project.imgPath} alt={project.imageAlt || `${project.title} screenshot`} className="img-fluid rounded mb-3" />
+        )}
+        {project.availability && (
+          <div className="project-modal-section">
+            <h6 className="project-modal-section-title">Availability</h6>
+            <p>{project.availability}. The screenshots and case study document the original project.</p>
+          </div>
+        )}
+
         {/* Role & context */}
         {project.role && (
           <div className="project-modal-section">
