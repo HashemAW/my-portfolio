@@ -24,7 +24,7 @@ function Projects() {
         </h1>
         <p style={{ color: "white" }}>
           Selected freelance, contract, and academic work. Click{" "}
-          <strong>Details</strong> on any card for a deeper look.
+          <strong>Details</strong> or <strong>View case study</strong> on a card for a deeper look.
         </p>
 
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
@@ -33,10 +33,11 @@ function Projects() {
               imgPath={clickoraImg}
               isBlog={false}
               title="Clickora — Amateur Football PWA"
-              description="Progressive web app for amateur football: team formation, tournaments, virtual earnings, field and referee management, gamification, and real-time updates."
-              demoLink="https://clickora-weld.vercel.app/"
+              description="My flagship full-stack project: a progressive web app for amateur football communities, combining tournament management, player engagement, and real-time updates."
+              featured={true}
+              availability="Live demo currently unavailable"
               role="Full-Stack Developer (Clickora)"
-              overview="A feature-rich PWA that helps amateur football communities organise tournaments and matches. Players are grouped into balanced teams, referees and pitches are managed in-app, and gamification keeps engagement high."
+              overview="Clickora brings the different parts of organising amateur football into one mobile-first experience: team formation, tournament management, pitch and referee coordination, and player engagement. The case study showcases the product and the technical work behind it, independent of the current deployment."
               highlights={[
                 "Team formation and tournament workflows",
                 "Role-based access for players, referees, and admins",
